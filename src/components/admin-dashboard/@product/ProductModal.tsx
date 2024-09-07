@@ -40,12 +40,17 @@ export default function ProductModal() {
 
 		try {
 			const response = await createProduct(data).unwrap();
+			console.log(response);
 			if (response.success) {
 				toast.success(response.message);
 				setIsOpen(false);
 			}
 		} catch (error: any) {
-			toast.error(error.message);
+			if (error.status === 400) {
+				error.data.errorDetails.map((e: any) => toast.error(e.message));
+			} else {
+				toast.error("Something went wrong!");
+			}
 		}
 	};
 	return (
